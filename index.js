@@ -2,6 +2,7 @@
 // Variables (Railway → Variables):
 // BOT_TOKEN, SUPABASE_URL, (SUPABASE_SERVICE_ROLE o SUPABASE_ANON_KEY), OWNER_CHAT_ID (opcional)
 // OPCIONALES: LOCAL_TZ (por defecto Europe/Madrid), PMF_DEBUG_ALWAYS ("1" para forzar PMF)
+// NUEVA OPCIONAL: ACTIVE_WINDOW_MINUTES (por defecto 5 → “activos ahora”)
 
 require("dotenv").config();
 const { Bot, InlineKeyboard } = require("grammy");
@@ -15,6 +16,7 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
 const OWNER_CHAT_ID = Number(process.env.OWNER_CHAT_ID || 0);
 const LOCAL_TZ = process.env.LOCAL_TZ || "Europe/Madrid";
 const PMF_DEBUG_ALWAYS = process.env.PMF_DEBUG_ALWAYS === "1";
+const ACTIVE_WINDOW_MINUTES = Number(process.env.ACTIVE_WINDOW_MINUTES || 5); // ⬅️ nuevo
 
 if (!BOT_TOKEN || !SUPABASE_URL || (!SUPABASE_SERVICE_ROLE && !SUPABASE_ANON_KEY)) {
   console.error("❌ Falta configurar BOT_TOKEN, SUPABASE_URL y SUPABASE_SERVICE_ROLE o SUPABASE_ANON_KEY");
@@ -131,7 +133,6 @@ function emojiForKey(key="") {
 // Convierte valores en bullets (acepta "1. a 2. b", "• a - b", líneas, etc.)
 function prettyListToBullets(value) {
   if (!value) return "";
-  // si ya viene multilinea: normalizamos prefijos
   if (/\n/.test(value)) {
     return value
       .split(/\r?\n/)
@@ -140,13 +141,10 @@ function prettyListToBullets(value) {
       .map(x => x.replace(/^\s*(?:\d+[.)]|[•·\-–—])\s*/, "• ").trim())
       .join("\n");
   }
-  // separar por numeración o bullets inline
   const parts = value.split(/\s*(?:\d+[.)]|[•·\-–—])\s+/).map(v=>v.trim()).filter(Boolean);
   if (parts.length >= 2) return parts.map(p => `• ${p}`).join("\n");
-  // separadores comunes
   const parts2 = value.split(/\s*[;|•]\s+|\s+-\s+|\s+\|\s+/).map(v=>v.trim()).filter(Boolean);
   if (parts2.length >= 2) return parts2.map(p => `• ${p}`).join("\n");
-  // sin lista
   return `• ${value}`;
 }
 // Tarjeta para listados (?*)
@@ -337,6 +335,13 @@ bot.command("stats", async (ctx) => {
     const { data: ev7d } = await q7;
     const active7d = new Set((ev7d || []).map(e => e.user_id)).size;
 
+    // Activos "ahora" (~N min)
+    const sinceNowISO = new Date(Date.now() - ACTIVE_WINDOW_MINUTES * 60 * 1000).toISOString();
+    let qNow = supabase.from("events").select("user_id").gte("created_at", sinceNowISO).limit(100000);
+    if (excludeOwner) qNow = qNow.neq("user_id", OWNER_CHAT_ID);
+    const { data: evNow } = await qNow;
+    const activeNow = new Set((evNow || []).map(e => e.user_id)).size;
+
     // Error rate por formato no reconocido (últimos 30 días)
     const since30 = new Date(Date.now() - 30 * 86400000).toISOString();
     let q30 = supabase
@@ -389,6 +394,7 @@ bot.command("stats", async (ctx) => {
       `• Usuarios únicos (12 meses): <b>${uniqAll}</b>\n` +
       `• <u>Nuevos últimos 7 días</u>: <b>${new7d}</b>\n` +
       `• Activos últimos 7 días: <b>${active7d}</b>\n` +
+      `• Activos ahora (~${ACTIVE_WINDOW_MINUTES} min): <b>${activeNow}</b>\n` + // ⬅️ nuevo en el mensaje
       `• Fallos de formato (30d): <b>${(errRate * 100).toFixed(1)}%</b>  (${unrec}/${totalTracked})\n` +
       `• Retención 7d (cohorte 30d): <b>${(retention7d * 100).toFixed(1)}%</b>  (${retained}/${cohort})`,
       { parse_mode: "HTML" }
@@ -535,7 +541,6 @@ bot.on("callback_query:data", async (ctx) => {
       await ctx.answerCallbackQuery({ text: "Cancelar borrado" });
       return ctx.editMessageText("Operación cancelada. No se borró nada.");
     }
-    // Contar y borrar
     await ctx.answerCallbackQuery({ text: "Borrando…" });
     const { count } = await supabase.from("records").select("*", { count: "exact", head: true }).eq("user_id", ctx.from.id);
     await supabase.from("records").delete().eq("user_id", ctx.from.id);
@@ -553,7 +558,6 @@ bot.on("callback_query:data", async (ctx) => {
     return ctx.answerCallbackQuery({ text: useful ? "¡Muchas Gracias! 🙌" : "Muchas Gracias por avisar 💡" });
   }
 
-  // default
   return ctx.answerCallbackQuery();
 });
 
