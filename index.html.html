@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cacao and Sea — Ceremonias de Cacao para Mujeres en Barcelona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & BASE ────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Lato', system-ui, sans-serif;
+      background: #F7F1E8;
+      color: #3A3A3A;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── TOKENS ──────────────────────────────────────────────────── */
+    :root {
+      --cacao:    #5A3E2B;
+      --arena:    #8B6B4F;
+      --salvia:   #7C9A7A;
+      --bosque:   #1B3A4B;
+      --naranja:  #E07A3F;
+      --atardecer:#F2A65A;
+      --crema:    #F7F1E8;
+      --gris:     #3A3A3A;
+      --white:    #FFFFFF;
+      --overlay:  rgba(30,15,5,0.55);
+    }
+
+    /* ── UTILITIES ───────────────────────────────────────────────── */
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--naranja);
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    h2.section-title {
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--cacao);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .orange-rule {
+      width: 56px;
+      height: 3px;
+      background: var(--naranja);
+      border: none;
+      margin: 0.75rem 0 1.5rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border-radius: 25px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.15s;
+      border: 2px solid transparent;
+      letter-spacing: 0.04em;
+    }
+    .btn-orange {
+      background: var(--naranja);
+      color: #fff;
+      border-color: var(--naranja);
+    }
+    .btn-orange:hover { background: #C4662E; border-color: #C4662E; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,0.7);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--cacao);
+      border-color: var(--cacao);
+    }
+    .btn-outline-dark:hover { background: var(--cacao); color: #fff; }
+
+    /* ── FADE-IN ANIMATION ───────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ══════════════════════════════════════════════════════════════
+       1. NAVBAR
+    ══════════════════════════════════════════════════════════════ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(90,62,43,0.0);
+      transition: background 0.35s, box-shadow 0.35s;
+    }
+    #navbar.scrolled {
+      background: rgba(247,241,232,0.97);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    #navbar.scrolled .nav-logo { color: var(--cacao); }
+    #navbar.scrolled .nav-right .btn-outline-nav { color: var(--cacao); border-color: var(--cacao); }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #fff;
+      transition: color 0.2s;
+    }
+    #navbar.scrolled .nav-logo { color: var(--cacao); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .lang-toggle {
+      display: flex;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .lang-btn {
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #fff;
+      letter-spacing: 0.06em;
+      transition: background 0.2s;
+    }
+    .lang-btn.active { background: var(--naranja); color: #fff; border-radius: 20px; }
+    #navbar.scrolled .lang-btn { color: var(--gris); }
+    #navbar.scrolled .lang-btn.active { color: #fff; }
+    .btn-outline-nav {
+      padding: 0.4rem 1.1rem;
+      border-radius: 20px;
+      border: 1.5px solid rgba(255,255,255,0.7);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-outline-nav:hover { background: var(--naranja); border-color: var(--naranja); color: #fff; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: background 0.3s;
+    }
+    #navbar.scrolled .hamburger span { background: var(--cacao); }
+
+    /* ══════════════════════════════════════════════════════════════
+       2. HERO
+    ══════════════════════════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    #hero .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('/images/cacaosesionpiso.PNG') center center / cover no-repeat;
+    }
+    #hero .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(20,8,2,0.55) 0%, rgba(40,20,5,0.65) 100%);
+    }
+    #hero .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 1.5rem;
+      max-width: 780px;
+    }
+    #hero .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--atardecer);
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+    #hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    }
+    #hero .hero-sub {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 2.2rem;
+      line-height: 1.5;
+    }
+    #hero .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .scroll-down {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-down svg { width: 20px; height: 20px; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       3. LA ESENCIA
+    ══════════════════════════════════════════════════════════════ */
+    #esencia {
+      background: var(--crema);
+      padding: 6rem 2rem 4rem;
+      text-align: center;
+    }
+    #esencia .esencia-intro {
+      max-width: 600px;
+      margin: 0 auto 3.5rem;
+    }
+    #esencia .esencia-intro p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--gris);
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 960px;
+      margin: 0 auto 2.5rem;
+    }
+    .pillar {
+      border-radius: 12px;
+      padding: 2.5rem 1.8rem;
+      color: #fff;
+    }
+    .pillar-cacao  { background: var(--bosque); }
+    .pillar-mar    { background: var(--salvia); }
+    .pillar-fem    { background: var(--naranja); }
+    .pillar-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .pillar h3 {
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+    .pillar p { font-size: 0.9rem; line-height: 1.7; opacity: 0.92; }
+    .esencia-promise {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--arena);
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       4. HORIZONTAL GALLERY
+    ══════════════════════════════════════════════════════════════ */
+    #gallery-strip {
+      overflow: hidden;
+      padding: 3rem 0;
+      background: var(--crema);
+      border-top: 1px solid rgba(90,62,43,0.1);
+      border-bottom: 1px solid rgba(90,62,43,0.1);
+    }
+    .gallery-track {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      animation: scrollLeft 40s linear infinite;
+    }
+    .gallery-track:hover { animation-play-state: paused; }
+    @keyframes scrollLeft {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .gallery-track img {
+      width: 260px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       5. FORMATOS
+    ══════════════════════════════════════════════════════════════ */
+    #formatos {
+      padding: 6rem 2rem;
+      background: var(--crema);
+      position: relative;
+      overflow: hidden;
+    }
+    #formatos::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('/images/foto playa cacao manos.jpg') center center / cover no-repeat;
+      opacity: 0.10;
+      z-index: 0;
+    }
+    #formatos .section-header,
+    #formatos .cards-grid {
+      position: relative;
+      z-index: 1;
+    }
+    #formatos .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    #formatos .section-header .orange-rule { margin: 0.75rem auto 0; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .formato-card {
+      border-radius: 14px;
+      padding: 2.2rem 1.8rem 2rem;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .formato-card-1 { background: var(--cacao); }
+    .formato-card-2 { background: var(--bosque); }
+    .formato-card-3 { background: var(--arena); }
+    .price-badge {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: var(--naranja);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .formato-card h3 {
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      padding-right: 5rem;
+      line-height: 1.3;
+    }
+    .formato-card .card-rule {
+      width: 40px; height: 2px;
+      background: var(--naranja);
+      border: none;
+      margin: 0.75rem 0 1rem;
+    }
+    .formato-card p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      opacity: 0.9;
+      margin-bottom: 1.2rem;
+    }
+    .formato-card ul {
+      list-style: none;
+      margin-bottom: 1.8rem;
+      flex: 1;
+    }
+    .formato-card ul li {
+      font-size: 0.85rem;
+      padding: 0.3rem 0;
+      opacity: 0.9;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+    .formato-card ul li::before {
+      content: '●';
+      position: absolute;
+      left: 0;
+      color: var(--atardecer);
+      font-size: 0.5rem;
+      top: 0.45rem;
+    }
+    .formato-card .btn-card {
+      display: block;
+      text-align: center;
+      padding: 0.7rem;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: background 0.2s;
+      margin-top: auto;
+    }
+    .formato-card .btn-card:hover { background: var(--naranja); border-color: var(--naranja); }
+
+    /* ══════════════════════════════════════════════════════════════
+       6. QUÉ INCLUYE
+    ══════════════════════════════════════════════════════════════ */
+    #incluye {
+      position: relative;
+      padding: 6rem 2rem;
+      background: #fff;
+    }
+    #incluye .incluye-bg {
+      position: absolute;
+      inset: 0;
+      background: url('/images/cacao ceremony.png') center center / cover no-repeat;
+      opacity: 0.08;
+    }
+    #incluye .section-header { text-align: center; margin-bottom: 3rem; }
+    #incluye .section-header .orange-rule { margin: 0.75rem auto 0; }
+    .incluye-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .incluye-panel {
+      border-radius: 14px;
+      padding: 2.2rem 2rem;
+    }
+    .incluye-panel.light {
+      background: var(--crema);
+      border: 1.5px solid rgba(90,62,43,0.12);
+    }
+    .incluye-panel.dark { background: var(--bosque); color: #fff; }
+    .incluye-panel h4 {
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--naranja);
+    }
+    .incluye-panel .panel-rule {
+      width: 36px; height: 2px;
+      background: var(--naranja);
+      border: none;
+      margin: 0.5rem 0 1.2rem;
+    }
+    .incluye-list { list-style: none; }
+    .incluye-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.55rem 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      border-bottom: 1px solid rgba(90,62,43,0.08);
+    }
+    .incluye-panel.dark .incluye-list li { border-bottom-color: rgba(255,255,255,0.1); }
+    .incluye-list li:last-child { border-bottom: none; }
+    .incluye-list li .icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+    .extra-item {
+      margin-bottom: 1.2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .extra-item:last-child { border-bottom: none; margin-bottom: 0; }
+    .extra-item .extra-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+    .extra-item .extra-name {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .extra-badge {
+      background: var(--naranja);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 20px;
+    }
+    .extra-item p { font-size: 0.85rem; opacity: 0.85; line-height: 1.5; }
+
+    /* ══════════════════════════════════════════════════════════════
+       7. PARA QUIÉN ES
+    ══════════════════════════════════════════════════════════════ */
+    #para-quien {
+      position: relative;
+      padding: 6rem 2rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    #para-quien .bg-img {
+      position: absolute;
+      inset: 0;
+      background: url('/images/cacaosesionamigasfilipinas.PNG') center 30% / cover no-repeat;
+    }
+    #para-quien .bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(20,40,25,0.82), rgba(15,30,20,0.9));
+    }
+    #para-quien .content { position: relative; z-index: 2; }
+    #para-quien .section-label { color: var(--atardecer); }
+    #para-quien h2.section-title { color: #fff; }
+    #para-quien .tagline {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 520px;
+      margin: 0.5rem auto 3rem;
+      line-height: 1.6;
+    }
+    .audience-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .audience-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 1.5rem 1.8rem;
+      color: #fff;
+      width: calc(33.333% - 0.67rem);
+      min-width: 220px;
+      text-align: left;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .audience-card:hover { background: rgba(224,122,63,0.2); border-color: var(--naranja); }
+    .audience-card .a-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+    .audience-card h4 {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .audience-card p { font-size: 0.83rem; opacity: 0.8; line-height: 1.55; }
+
+    /* ══════════════════════════════════════════════════════════════
+       8. TESTIMONIOS
+    ══════════════════════════════════════════════════════════════ */
+    #testimonios {
+      background: var(--crema);
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+    #testimonios .section-header { margin-bottom: 3rem; }
+    #testimonios .section-header .orange-rule { margin: 0.75rem auto 0; }
+    .testimonial-carousel {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      min-height: 200px;
+    }
+    .testimonial-slide {
+      display: none;
+      animation: fadeIn 0.6s ease;
+    }
+    .testimonial-slide.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 5rem;
+      line-height: 0.5;
+      color: var(--naranja);
+      opacity: 0.35;
+      margin-bottom: 0.5rem;
+    }
+    .testimonial-slide blockquote {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--cacao);
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+    .testimonial-slide cite {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--arena);
+      letter-spacing: 0.06em;
+      font-style: normal;
+    }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--arena);
+      opacity: 0.35;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .dot.active { opacity: 1; background: var(--naranja); transform: scale(1.3); }
+
+    /* ══════════════════════════════════════════════════════════════
+       9. SOBRE ANDREINA
+    ══════════════════════════════════════════════════════════════ */
+    #sobre {
+      padding: 6rem 2rem;
+      background: #fff;
+    }
+    .sobre-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 960px;
+      margin: 0 auto;
+      align-items: center;
+    }
+    .sobre-img-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(90,62,43,0.2);
+    }
+    .sobre-img-wrap img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .sobre-img-wrap .img-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      right: -1rem;
+      background: var(--naranja);
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 25px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .sobre-text .section-label { text-align: left; }
+    .sobre-text h2.section-title { text-align: left; }
+    .sobre-text .orange-rule { margin-left: 0; }
+    .sobre-quote {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--cacao);
+      line-height: 1.8;
+      border-left: 3px solid var(--naranja);
+      padding-left: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .sobre-text p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--gris);
+      margin-bottom: 1rem;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .chip {
+      background: var(--crema);
+      border: 1px solid rgba(90,62,43,0.2);
+      border-radius: 20px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--cacao);
+      font-weight: 600;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       10. INSPIRACIÓN GALLERY
+    ══════════════════════════════════════════════════════════════ */
+    #inspiracion {
+      padding: 5rem 2rem;
+      background: var(--crema);
+    }
+    #inspiracion .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    #inspiracion .section-header .orange-rule { margin: 0.75rem auto 0; }
+    .insp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .insp-item {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    .insp-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .insp-item:hover img { transform: scale(1.05); }
+    .insp-item.tall img { height: 380px; }
+
+    /* ══════════════════════════════════════════════════════════════
+       11. CONTACTO / CTA
+    ══════════════════════════════════════════════════════════════ */
+    #contacto {
+      padding: 7rem 2rem;
+      background: var(--cacao);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #contacto::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+    #contacto::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    #contacto .content { position: relative; z-index: 2; }
+    #contacto .section-label { color: var(--atardecer); }
+    #contacto h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      max-width: 640px;
+      margin: 0 auto 0.8rem;
+    }
+    #contacto .cta-sub {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 0.5rem;
+    }
+    #contacto .locations {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+    #contacto .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.8rem; }
+    #contacto .cta-secondary { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 25px;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .btn-ig:hover { background: rgba(255,255,255,0.1); }
+    /* Instagram featured button */
+    .btn-ig-featured {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.85rem 2rem;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      border: none;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: opacity 0.2s, transform 0.15s;
+      letter-spacing: 0.03em;
+    }
+    .btn-ig-featured:hover { opacity: 0.88; transform: translateY(-2px); }
+    /* Email button */
+    .btn-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.75rem 1.8rem;
+      border-radius: 25px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-email:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    /* Nav Instagram icon */
+    .nav-ig {
+      display: inline-flex;
+      align-items: center;
+      color: rgba(255,255,255,0.8);
+      transition: color 0.2s;
+    }
+    .nav-ig:hover { color: var(--atardecer); }
+    #navbar.scrolled .nav-ig { color: var(--cacao); }
+    #navbar.scrolled .nav-ig:hover { color: var(--naranja); }
+    .wapp-big {
+      padding: 1rem 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       12. FOOTER
+    ══════════════════════════════════════════════════════════════ */
+    footer {
+      background: #2A1A0E;
+      padding: 1.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer .footer-logo {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      color: var(--atardecer);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    footer .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+    }
+    footer .footer-links {
+      display: flex;
+      gap: 1.2rem;
+    }
+    footer .footer-links a {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+    footer .footer-links a:hover { color: var(--atardecer); }
+
+    /* ══════════════════════════════════════════════════════════════
+       NUESTRA HISTORIA
+    ══════════════════════════════════════════════════════════════ */
+    #historia {
+      padding: 7rem 2rem;
+      background: var(--bosque);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    #historia::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('/images/cacaofilipinas.PNG') center / cover no-repeat;
+      opacity: 0.07;
+    }
+    #historia .historia-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    #historia .section-label { color: var(--atardecer); }
+    #historia h2.section-title { color: #fff; }
+    #historia .historia-intro {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.8;
+      border-left: 3px solid var(--naranja);
+      padding-left: 1.5rem;
+      margin: 1.2rem 0 2.5rem;
+    }
+    .historia-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .historia-step {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 2rem 1.8rem;
+    }
+    .historia-step .step-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .historia-step .step-year {
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--naranja);
+      margin-bottom: 0.4rem;
+    }
+    .historia-step h4 {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .historia-step p { font-size: 0.88rem; color: rgba(255,255,255,0.76); line-height: 1.7; }
+
+    /* ══════════════════════════════════════════════════════════════
+       BLOG
+    ══════════════════════════════════════════════════════════════ */
+    #blog {
+      padding: 6rem 2rem;
+      background: var(--crema);
+    }
+    #blog .section-header { text-align: center; margin-bottom: 3rem; }
+    #blog .section-header .orange-rule { margin: 0.75rem auto 0; }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+    .blog-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(90,62,43,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(90,62,43,0.14); }
+    .blog-card-header {
+      background: var(--bosque);
+      padding: 1.5rem 1.5rem 1.2rem;
+    }
+    .blog-card-header .blog-emoji { font-size: 1.8rem; display: block; margin-bottom: 0.5rem; }
+    .blog-card-header .blog-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--atardecer);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .blog-card-header h3 {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.35;
+    }
+    .blog-card-body {
+      padding: 1.4rem 1.5rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-card-body > p {
+      font-size: 0.87rem;
+      line-height: 1.7;
+      color: var(--gris);
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+    .blog-read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--naranja);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: 'Lato', sans-serif;
+      transition: gap 0.2s;
+    }
+    .blog-read-more:hover { gap: 0.7rem; color: #C4662E; }
+    .blog-full {
+      display: none;
+      padding: 0 1.5rem 1.5rem;
+      font-size: 0.86rem;
+      line-height: 1.75;
+      color: var(--gris);
+      border-top: 1px solid rgba(90,62,43,0.08);
+      padding-top: 1.2rem;
+      margin-top: 0.5rem;
+    }
+    .blog-full.open { display: block; }
+    .blog-full h4 {
+      font-family: Georgia, serif;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--cacao);
+      margin: 1rem 0 0.4rem;
+    }
+    .blog-full ul { padding-left: 1.2rem; margin-bottom: 0.8rem; }
+    .blog-full ul li { padding: 0.2rem 0; }
+    .blog-full p { margin-bottom: 0.7rem; }
+
+    /* ══════════════════════════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .pillars { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .incluye-grid { grid-template-columns: 1fr; }
+      .sobre-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .sobre-img-wrap img { height: 340px; }
+      .insp-grid { grid-template-columns: 1fr 1fr; }
+      .insp-item.tall img { height: 200px; }
+      .audience-card { width: calc(50% - 0.5rem); }
+      .nav-right .btn-outline-nav { display: none; }
+      .hamburger { display: flex; }
+      .historia-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .insp-grid { grid-template-columns: 1fr; }
+      .audience-card { width: 100%; }
+      #hero h1 { font-size: 2rem; }
+      .blog-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">CACAO AND SEA</a>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('es')" id="btn-es">ES</button>
+      <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+    </div>
+    <a href="https://instagram.com/cacaoandsea" class="nav-ig" target="_blank" rel="noopener" aria-label="Instagram @cacaoandsea">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a href="https://wa.me/34688429126" class="btn-outline-nav" target="_blank" rel="noopener">
+      <span data-i18n="nav_whatsapp">WhatsApp</span>
+    </a>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Barcelona · Castelldefels · Sitges</p>
+    <h1 data-i18n="hero_title">Ceremonias de cacao<br>privadas e íntimas<br>para mujeres</h1>
+    <p class="hero-sub" data-i18n="hero_sub">En tu casa o frente al mar — yo me encargo de todo</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/34688429126" class="btn btn-orange wapp-big" target="_blank" rel="noopener" data-i18n="hero_cta1">Reservar ceremonia</a>
+      <a href="#formatos" class="btn btn-outline" data-i18n="hero_cta2">Ver formatos</a>
+    </div>
+  </div>
+  <div class="scroll-down">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══ LA ESENCIA ══════════════════════════════════════════════════ -->
+<section id="esencia">
+  <div class="esencia-intro fade-in">
+    <h2 class="section-title" data-i18n="esencia_title">La Esencia de Cacao and Sea</h2>
+    <hr class="orange-rule">
+    <p data-i18n="esencia_desc">Cacao and Sea no es un producto — es una sensación. Ocurre cuando un grupo de mujeres para, respira, bebe cacao juntas, y se reconecta consigo mismas.</p>
+  </div>
+</section>
+
+
+<!-- ══ FORMATOS ════════════════════════════════════════════════════ -->
+<section id="formatos">
+  <div class="section-header fade-in">
+    <p class="section-label" data-i18n="formatos_label">Ceremonias</p>
+    <h2 class="section-title" data-i18n="formatos_title">Nuestros Formatos</h2>
+    <hr class="orange-rule">
+    <p style="color:var(--arena);font-family:Georgia,serif;font-style:italic;" data-i18n="formatos_sub">Tres formatos, una sola intención: crearte un momento que se siente de verdad.</p>
+  </div>
+  <div class="cards-grid fade-in">
+
+    <!-- Card 1 -->
+    <div class="formato-card formato-card-1">
+      <span class="price-badge" data-i18n="card1_price">Desde 260€</span>
+      <h3 data-i18n="card1_title">En Casa / Alojamiento</h3>
+      <hr class="card-rule">
+      <p data-i18n="card1_desc">En tu piso, Airbnb o alojamiento. Más comodidad, privacidad e intimidad. Andreina transforma el espacio en un ritual cuidado.</p>
+      <ul>
+        <li data-i18n="card1_b1">Compartir entre amigas</li>
+        <li data-i18n="card1_b2">Cumpleaños especiales</li>
+        <li data-i18n="card1_b3">Despedidas tranquilas</li>
+        <li data-i18n="card1_b4">Regalarse algo diferente</li>
+      </ul>
+      <a href="https://wa.me/34688429126" class="btn-card" target="_blank" rel="noopener" data-i18n="card_cta">Escribirme por WhatsApp</a>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="formato-card formato-card-2">
+      <span class="price-badge" data-i18n="card2_price">Desde 320€</span>
+      <h3 data-i18n="card2_title">Despedida de Soltera Consciente</h3>
+      <hr class="card-rule">
+      <p data-i18n="card2_desc">No es la típica despedida. Un ritual para honrar a la novia, reír, sentir, compartir y crear un recuerdo que de verdad se queda.</p>
+      <ul>
+        <li data-i18n="card2_b1">Honrar a la novia</li>
+        <li data-i18n="card2_b2">Crear memorias reales</li>
+        <li data-i18n="card2_b3">Emoción y risas</li>
+        <li data-i18n="card2_b4">Experiencia íntima</li>
+      </ul>
+      <a href="https://wa.me/34688429126" class="btn-card" target="_blank" rel="noopener" data-i18n="card_cta">Escribirme por WhatsApp</a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="formato-card formato-card-3">
+      <span class="price-badge" data-i18n="card3_price">Desde 360€</span>
+      <h3 data-i18n="card3_title">En la Playa Castelldefels</h3>
+      <hr class="card-rule">
+      <p data-i18n="card3_desc">El mar, el atardecer, la arena... y un ritual que se siente más libre, más vivo, más mágico. Perfecto para grupos con alma.</p>
+      <ul>
+        <li data-i18n="card3_b1">Conexión con la naturaleza</li>
+        <li data-i18n="card3_b2">Atardeceres preciosos</li>
+        <li data-i18n="card3_b3">Experiencia sensorial</li>
+        <li data-i18n="card3_b4">Más libre y expansivo</li>
+      </ul>
+      <a href="https://wa.me/34688429126" class="btn-card" target="_blank" rel="noopener" data-i18n="card_cta">Escribirme por WhatsApp</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ QUÉ INCLUYE ═════════════════════════════════════════════════ -->
+<section id="incluye">
+  <div class="incluye-bg"></div>
+  <div class="section-header fade-in" style="position:relative;z-index:1;">
+    <p class="section-label" data-i18n="incluye_label">Servicios</p>
+    <h2 class="section-title" data-i18n="incluye_title">Qué Incluye Cada Ceremonia</h2>
+    <hr class="orange-rule">
+  </div>
+  <div class="incluye-grid fade-in" style="position:relative;z-index:1;">
+    <div class="incluye-panel light">
+      <h4 data-i18n="incluye_h4">Siempre incluido en todas las ceremonias</h4>
+      <hr class="panel-rule">
+      <ul class="incluye-list">
+        <li><span class="icon">🍫</span><span data-i18n="inc1">Cacao ceremonial preparado</span></li>
+        <li><span class="icon">📜</span><span data-i18n="inc2">Guía del ritual paso a paso</span></li>
+        <li><span class="icon">🧘</span><span data-i18n="inc3">Meditación suave y conexión</span></li>
+        <li><span class="icon">🎵</span><span data-i18n="inc4">Música y ambiente cuidado</span></li>
+        <li><span class="icon">✨</span><span data-i18n="inc5">Materiales necesarios</span></li>
+        <li><span class="icon">🌸</span><span data-i18n="inc6">Decoración con intención</span></li>
+      </ul>
+    </div>
+    <div class="incluye-panel dark">
+      <h4 data-i18n="extras_h4">Detallitos Extra</h4>
+      <hr class="panel-rule">
+      <div class="extra-item">
+        <div class="extra-header">
+          <span class="extra-name" data-i18n="extra1_name">Amuleto Ritual</span>
+          <span class="extra-badge" data-i18n="extra1_price">+12€ por persona</span>
+        </div>
+        <p data-i18n="extra1_desc">Un recuerdito bonito del encuentro — algo pequeño y simbólico para llevar esa energía</p>
+      </div>
+      <div class="extra-item">
+        <div class="extra-header">
+          <span class="extra-name" data-i18n="extra2_name">Grabación + Edición de Video</span>
+          <span class="extra-badge" data-i18n="extra2_price">+28€</span>
+        </div>
+        <p data-i18n="extra2_desc">Un mini vídeo de la ceremonia para recordar el momento</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PARA QUIÉN ES ═══════════════════════════════════════════════ -->
+<section id="para-quien">
+  <div class="bg-img"></div>
+  <div class="bg-overlay"></div>
+  <div class="content fade-in">
+    <p class="section-label" data-i18n="para_label">Para Quién Es</p>
+    <h2 class="section-title" data-i18n="para_title">¿Este momento es para ti?</h2>
+    <p class="tagline" data-i18n="para_tagline">Estas mujeres no quieren un 'servicio'. Quieren un momento.</p>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="a-icon">✈️</div>
+        <h4 data-i18n="aud1_title">Viajeras en Barcelona</h4>
+        <p data-i18n="aud1_desc">Turistas, nómadas digitales buscando algo auténtico y diferente en su visita</p>
+      </div>
+      <div class="audience-card">
+        <div class="a-icon">👯</div>
+        <h4 data-i18n="aud2_title">Grupos de amigas</h4>
+        <p data-i18n="aud2_desc">Quieren una experiencia significativa juntas: cumpleaños, reencuentros o simplemente porque sí</p>
+      </div>
+      <div class="audience-card">
+        <div class="a-icon">💍</div>
+        <h4 data-i18n="aud3_title">Despedidas de soltera</h4>
+        <p data-i18n="aud3_desc">Buscan la alternativa 'consciente' a la despedida típica. Honrar a la novia de verdad</p>
+      </div>
+      <div class="audience-card">
+        <div class="a-icon">🌿</div>
+        <h4 data-i18n="aud4_title">Madres</h4>
+        <p data-i18n="aud4_desc">Necesitan una pausa del ritmo diario. Un espacio solo para ellas</p>
+      </div>
+      <div class="audience-card">
+        <div class="a-icon">🌺</div>
+        <h4 data-i18n="aud5_title">Mujeres wellness</h4>
+        <p data-i18n="aud5_desc">Interesadas en rituales y conexión — pero NO el tipo 'gurú espiritual'. Mujeres reales</p>
+      </div>
+      <div class="audience-card">
+        <div class="a-icon">🤰</div>
+        <h4 data-i18n="aud6_title">Mamás y embarazadas</h4>
+        <p data-i18n="aud6_desc">La ceremonia honra cada etapa de la mujer. Compatible con la lactancia. Si vienes con bebé, eres bienvenida — aunque un ratito solo para ti también es precioso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIOS ═════════════════════════════════════════════════ -->
+<section id="testimonios">
+  <div class="section-header fade-in">
+    <p class="section-label" data-i18n="test_label">Ellas lo vivieron</p>
+    <h2 class="section-title" data-i18n="test_title">Lo Que Dicen</h2>
+    <hr class="orange-rule">
+  </div>
+  <div class="testimonial-carousel fade-in">
+    <div class="testimonial-slide active">
+      <div class="quote-mark">"</div>
+      <blockquote data-i18n="test1_quote">"Fue un momento para nosotras. Sin móviles, sin prisa. Solo el cacao, la música y la sensación de que todo estaba bien. Lo repetiría mil veces."</blockquote>
+      <cite data-i18n="test1_cite">— Marta y amigas · Barcelona</cite>
+    </div>
+    <div class="testimonial-slide">
+      <div class="quote-mark">"</div>
+      <blockquote data-i18n="test2_quote">"Andreina crea algo muy especial. La despedida de mi hermana fue íntima, emocionante y completamente diferente a lo que imaginábamos. Lloramos de lo bonito que fue."</blockquote>
+      <cite data-i18n="test2_cite">— Sofía · Despedida de soltera · Sitges</cite>
+    </div>
+    <div class="testimonial-slide">
+      <div class="quote-mark">"</div>
+      <blockquote data-i18n="test3_quote">"La ceremonia en la playa al atardecer fue mágica. El mar, el cacao, nosotras cuatro... un momento que guardamos en el corazón. Gracias, Andreina."</blockquote>
+      <cite data-i18n="test3_cite">— Laura y amigas · Castelldefels</cite>
+    </div>
+    <div class="carousel-dots">
+      <div class="dot active" onclick="goToSlide(0)"></div>
+      <div class="dot" onclick="goToSlide(1)"></div>
+      <div class="dot" onclick="goToSlide(2)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOBRE ANDREINA ══════════════════════════════════════════════ -->
+<section id="sobre">
+  <div class="sobre-inner">
+    <div class="sobre-img-wrap fade-in">
+      <img src="/images/PerfilCacao.PNG" alt="Andreina — Cacao and Sea" />
+      <span class="img-badge" data-i18n="sobre_badge">Andreina · Fundadora</span>
+    </div>
+    <div class="sobre-text fade-in">
+      <p class="section-label" data-i18n="sobre_label">Nuestra Historia</p>
+      <h2 class="section-title" data-i18n="sobre_title">Hola, soy Andreina</h2>
+      <hr class="orange-rule">
+      <blockquote class="sobre-quote" data-i18n="sobre_quote">
+        "Soy venezolana y vivo cerca de Barcelona. Creo estos espacios desde algo muy simple: las ganas de que las mujeres tengamos momentos reales para parar, sentir y compartir."
+      </blockquote>
+      <p data-i18n="sobre_p1">Siempre conectada con la naturaleza, lo simple y lo que se siente vivo. Descubrí el significado del cacao al ver de cerca su proceso en origen: el fruto abriéndose, las semillas secándose bajo el sol...</p>
+      <p data-i18n="sobre_p2">Ahí entendí que el cacao no es solo una bebida — es naturaleza pura. Practica kitesurf. Es madre. Y sabe lo importante que es tener espacios para una misma.</p>
+      <div class="chips">
+        <span class="chip" data-i18n="chip1">🇻🇪 Venezuela</span>
+        <span class="chip" data-i18n="chip2">📍 Barcelona desde 2018</span>
+        <span class="chip" data-i18n="chip3">🏄 Kitesurf · Mar libre</span>
+        <span class="chip" data-i18n="chip4">👶 Madre</span>
+        <span class="chip" data-i18n="chip5">🍫 Ceremonia = ritual suave y consciente</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NUESTRA HISTORIA ════════════════════════════════════════════ -->
+<section id="historia">
+  <div class="historia-inner">
+    <div class="fade-in">
+      <p class="section-label" data-i18n="hist_label">Nuestra Historia</p>
+      <h2 class="section-title" data-i18n="hist_title">Cómo nació Cacao and Sea</h2>
+      <hr class="orange-rule">
+      <p class="historia-intro" data-i18n="hist_intro">El nombre nació en las playas de Castelldefels, donde el cacao y el mar comparten la misma energía: profundidad, presencia y conexión.</p>
+    </div>
+    <div class="historia-grid fade-in">
+      <div class="historia-step">
+        <div class="step-icon">🌿</div>
+        <div class="step-year" data-i18n="hist_s1_year">Venezuela</div>
+        <h4 data-i18n="hist_s1_title">Raíces en tierra de cacao</h4>
+        <p data-i18n="hist_s1_desc">Andreina crece en Venezuela, rodeada de naturaleza tropical donde el cacao se cultiva y se consume de forma natural. La semilla, el fruto, el aroma — parte de su identidad desde niña.</p>
+      </div>
+      <div class="historia-step">
+        <div class="step-icon">🌊</div>
+        <div class="step-year" data-i18n="hist_s2_year">2018 · Barcelona</div>
+        <h4 data-i18n="hist_s2_title">El mar Mediterráneo</h4>
+        <p data-i18n="hist_s2_desc">Llega a Barcelona y descubre el mar Mediterráneo, el kitesurf y una comunidad de mujeres poderosas. El mar se convierte en su segundo hogar — libertad y presencia.</p>
+      </div>
+      <div class="historia-step">
+        <div class="step-icon">🍫</div>
+        <div class="step-year" data-i18n="hist_s3_year">El encuentro</div>
+        <h4 data-i18n="hist_s3_title">La transformación del cacao</h4>
+        <p data-i18n="hist_s3_desc">Al presenciar el proceso del cacao en origen — el fruto abriéndose, las semillas secándose bajo el sol — comprende que no es solo una bebida. Es naturaleza pura, ritual y presencia.</p>
+      </div>
+      <div class="historia-step">
+        <div class="step-icon">✨</div>
+        <div class="step-year" data-i18n="hist_s4_year">Hoy</div>
+        <h4 data-i18n="hist_s4_title">Cacao and Sea</h4>
+        <p data-i18n="hist_s4_desc">Lo que empezó como rituales íntimos para amigas se convirtió en una propuesta de ceremonias privadas para mujeres. El cacao venezolano, el mar de Castelldefels y el corazón de Andreina — unidos en cada ceremonia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INSPIRACIÓN ═════════════════════════════════════════════════ -->
+<section id="inspiracion">
+  <div class="section-header fade-in">
+    <p class="section-label" data-i18n="insp_label">Momentos Reales</p>
+    <h2 class="section-title" data-i18n="insp_title">Inspiración</h2>
+    <hr class="orange-rule">
+  </div>
+  <div class="insp-grid fade-in">
+    <div class="insp-item tall">
+      <img src="/images/cacaofilipinas.PNG" alt="Cacao and Sea — playa" loading="lazy">
+    </div>
+    <div class="insp-item">
+      <img src="/images/cacaoinspiracionplaya.PNG" alt="Cacao and Sea — inspiración" loading="lazy">
+    </div>
+    <div class="insp-item">
+      <img src="/images/cacaosesionamigasfilipinas.PNG" alt="Cacao and Sea — amigas" loading="lazy">
+    </div>
+    <div class="insp-item">
+      <img src="/images/cacaosesionpiso.PNG" alt="Cacao and Sea — ceremonia" loading="lazy">
+    </div>
+    <div class="insp-item">
+      <img src="/images/foto playa cacao manos.jpg" alt="Cacao and Sea — manos cacao playa" loading="lazy">
+    </div>
+    <div class="insp-item tall">
+      <img src="/images/cacao ceremony.png" alt="Cacao and Sea — ceremonia cacao" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ══ BLOG ════════════════════════════════════════════════════════ -->
+<section id="blog">
+  <div class="section-header fade-in">
+    <p class="section-label" data-i18n="blog_label">Conocimiento · Rituales · Cacao</p>
+    <h2 class="section-title" data-i18n="blog_title">Blog Cacao and Sea</h2>
+    <hr class="orange-rule">
+    <p style="color:var(--arena);font-family:Georgia,serif;font-style:italic;" data-i18n="blog_sub">Todo lo que querías saber sobre el cacao ceremonial y sus rituales.</p>
+  </div>
+  <div class="blog-grid fade-in">
+
+    <!-- Artículo 1 -->
+    <div class="blog-card">
+      <div class="blog-card-header">
+        <span class="blog-emoji">🌱</span>
+        <span class="blog-tag">Historia · Cacao</span>
+        <h3 data-i18n="blog1_title">Cómo surgen las ceremonias del cacao</h3>
+      </div>
+      <div class="blog-card-body">
+        <p data-i18n="blog1_teaser">Las ceremonias de cacao tienen raíces de más de 3.000 años en las civilizaciones mesoamericanas. Pero, ¿cómo llegan hasta las playas de Barcelona?</p>
+        <button class="blog-read-more" onclick="toggleBlog(this)">Leer más →</button>
+      </div>
+      <div class="blog-full">
+        <p>El cacao (<em>Theobroma cacao</em>, literalmente "alimento de los dioses") fue cultivado por primera vez por los Olmecas alrededor del 1500 a.C. en lo que hoy es México y Centroamérica. Para los Mayas, el cacao era sagrado: lo ofrecían a sus dioses y lo usaban en rituales de nacimiento, matrimonio y muerte.</p>
+        <h4>Del rito maya a la taza moderna</h4>
+        <p>Los Aztecas llevaron el uso del cacao aún más lejos, preparando el <em>xocolatl</em> — una bebida amarga y especiada consumida por guerreros y sacerdotes antes de ceremonias importantes. Cuando los conquistadores españoles llegaron en el siglo XVI, transformaron el cacao en chocolate dulce, perdiendo para siempre su uso ritual original...</p>
+        <p>Hasta el siglo XXI. Alrededor del año 2003, el chamán guatemalteco Keith Wilson, conocido como "Cacao Keith", comenzó a trabajar con pasta de cacao cruda en Guatemala como herramienta de apertura del corazón y sanación emocional. Pronto, facilitadores de todo el mundo aprendieron su método.</p>
+        <h4>¿Cómo llegan las ceremonias a Barcelona?</h4>
+        <p>A través de las rutas del bienestar internacional — festivales, retiros de yoga y comunidades conscientes — las ceremonias de cacao llegaron a Europa en los años 2010. Barcelona, con su vibrante escena wellness y su comunidad diversa, se convirtió en uno de los focos del movimiento en España. Hoy, rituales como los de <strong>Cacao and Sea</strong> llevan esa sabiduría ancestral directamente a tu casa o a la orilla del mar.</p>
+      </div>
+    </div>
+
+    <!-- Artículo 2 -->
+    <div class="blog-card">
+      <div class="blog-card-header">
+        <span class="blog-emoji">📜</span>
+        <span class="blog-tag">Historia</span>
+        <h3 data-i18n="blog2_title">Historia de las ceremonias del cacao</h3>
+      </div>
+      <div class="blog-card-body">
+        <p data-i18n="blog2_teaser">Del fruto sagrado maya al ritual moderno — un recorrido completo por la historia milenaria del cacao ceremonial.</p>
+        <button class="blog-read-more" onclick="toggleBlog(this)">Leer más →</button>
+      </div>
+      <div class="blog-full">
+        <h4>~1500 a.C. — Los Olmecas</h4>
+        <p>Primeros en domesticar el cacao en las tierras bajas tropicales de México. Los restos arqueológicos muestran vasijas con residuos de teobromina, el alcaloide característico del cacao.</p>
+        <h4>250–900 d.C. — Los Mayas</h4>
+        <p>Elevaron el cacao a categoría divina. En el Popol Vuh — su libro sagrado — el cacao aparece como uno de los alimentos que los dioses usaron para crear a los humanos. La palabra <em>kakaw</em> (cacao) aparece en cientos de glifos mayas.</p>
+        <h4>1300–1521 — Los Aztecas</h4>
+        <p>El emperador Moctezuma bebía hasta 50 tazas de <em>xocolatl</em> al día. Las semillas de cacao eran moneda de cambio y el cacao era un privilegio de la élite guerrera y sacerdotal.</p>
+        <h4>1521 en adelante — La conquista y el olvido</h4>
+        <p>España transforma el cacao amargo en chocolate dulce, borrando su dimensión ritual. Durante siglos, su uso sagrado sobrevive solo en comunidades indígenas de Guatemala y México.</p>
+        <h4>2003–hoy — El renacimiento</h4>
+        <p>Keith Wilson rescata la práctica ceremonial y la adapta para el mundo moderno. Hoy, las ceremonias de cacao se celebran en más de 50 países, combinando la sabiduría ancestral con prácticas contemporáneas de mindfulness, movimiento y bienestar femenino.</p>
+      </div>
+    </div>
+
+    <!-- Artículo 3 -->
+    <div class="blog-card">
+      <div class="blog-card-header">
+        <span class="blog-emoji">🧘</span>
+        <span class="blog-tag">Meditación · Consciencia</span>
+        <h3 data-i18n="blog3_title">Por qué las ceremonias del cacao son un estado meditativo</h3>
+      </div>
+      <div class="blog-card-body">
+        <p data-i18n="blog3_teaser">No hace falta saber meditar. El cacao ceremonial lleva el cuerpo y la mente a un estado de presencia profunda de forma natural — sin esfuerzo, sin técnica.</p>
+        <button class="blog-read-more" onclick="toggleBlog(this)">Leer más →</button>
+      </div>
+      <div class="blog-full">
+        <h4>¿Qué ocurre en tu cuerpo cuando bebes cacao ceremonial?</h4>
+        <p>El cacao puro contiene teobromina — un vasodilatador suave que aumenta el flujo sanguíneo al cerebro y al corazón. A diferencia de la cafeína, no genera ansiedad: produce una energía cálida, sostenida y enfocada. También estimula la producción de serotonina y libera feniletilamina, conocida como "la molécula del amor".</p>
+        <p>El resultado: el sistema nervioso se relaja, la mente se aquieta y el corazón se abre. Es un estado muy similar al que se alcanza tras 20 minutos de meditación profunda — pero el cacao te lleva allí de forma orgánica.</p>
+        <h4>El ritual como ancla de presencia</h4>
+        <p>La ceremonia no empieza cuando bebes el cacao. Empieza antes: con la intención, con el silencio, con el acto de preparar el espacio. Cada elemento — la música, la decoración, el aroma — es una señal para el sistema nervioso de que ha llegado el momento de soltar.</p>
+        <p>Esto es exactamente lo que hace la meditación: anclar la atención en el momento presente. El ritual de la ceremonia crea ese ancla de forma natural, sin necesidad de "intentar no pensar".</p>
+        <h4>Por qué funciona especialmente bien para mujeres</h4>
+        <p>Las mujeres tendemos a vivir en modo "hacer": listas, tareas, responsabilidades. La ceremonia de cacao crea un paréntesis legítimo — un espacio donde el único trabajo es estar. El cuerpo recibe el mensaje de que es seguro parar.</p>
+        <ul>
+          <li>Reduce el cortisol (hormona del estrés)</li>
+          <li>Activa el sistema nervioso parasimpático (descanso y digestión)</li>
+          <li>Favorece la introspección sin la resistencia típica de la meditación</li>
+          <li>El contexto grupal amplifica la sensación de seguridad y apertura</li>
+        </ul>
+        <h4>No necesitas experiencia previa</h4>
+        <p>Las ceremonias de <strong>Cacao and Sea</strong> están diseñadas para mujeres que nunca han meditado — y también para las que llevan años haciéndolo. El cacao hace el trabajo. Tú solo tienes que aparecer.</p>
+      </div>
+    </div>
+
+    <!-- Artículo 4 -->
+    <div class="blog-card">
+      <div class="blog-card-header">
+        <span class="blog-emoji">💃</span>
+        <span class="blog-tag">Movimiento · Ritual</span>
+        <h3 data-i18n="blog4_title">Qué es la danza extática en una ceremonia de cacao</h3>
+      </div>
+      <div class="blog-card-body">
+        <p data-i18n="blog4_teaser">La danza extática es una de las prácticas más liberadoras que puedes combinar con el cacao. Descubre qué es y por qué funciona tan bien juntas.</p>
+        <button class="blog-read-more" onclick="toggleBlog(this)">Leer más →</button>
+      </div>
+      <div class="blog-full">
+        <h4>¿Qué es la danza extática?</h4>
+        <p>La danza extática (ecstatic dance) es una práctica de movimiento libre y consciente donde no hay pasos que seguir ni técnica que aprender. Simplemente mueves tu cuerpo como quiere moverse, guiada por la música. No hay alcohol, no hay juicio, no hay manera correcta de hacerlo.</p>
+        <h4>Sus orígenes</h4>
+        <p>Nació en los años 70 con el trabajo de Gabrielle Roth, quien desarrolló los "5 Ritmos" — una práctica de movimiento meditativo que pasa por estados de flujo, staccato, caos, lirismo y quietud. Hoy en día, existen miles de círculos de danza extática en todo el mundo.</p>
+        <h4>¿Por qué combina tan bien con el cacao?</h4>
+        <p>El cacao ceremonial actúa como un <em>corazón abierto</em>: aumenta el flujo sanguíneo, libera feniletilamina (la molécula del amor) y crea un estado de apertura emocional suave. La danza extática canaliza esa energía abierta a través del cuerpo, liberando tensiones, emociones y bloqueos físicos.</p>
+        <ul>
+          <li>El cacao abre el corazón — la danza mueve lo que se libera</li>
+          <li>Juntos crean una experiencia de presencia total</li>
+          <li>No se necesita experiencia previa en ninguna de las dos prácticas</li>
+          <li>Es especialmente poderoso en grupos de mujeres</li>
+        </ul>
+        <p>En las ceremonias de <strong>Cacao and Sea</strong>, el movimiento libre siempre es una opción — nunca una obligación. Tu cuerpo sabe lo que necesita.</p>
+      </div>
+    </div>
+
+    <!-- Artículo 5 -->
+    <div class="blog-card">
+      <div class="blog-card-header">
+        <span class="blog-emoji">🗺️</span>
+        <span class="blog-tag">Tendencias · Mundo</span>
+        <h3 data-i18n="blog5_title">Los 5 países con más ceremonias de cacao</h3>
+      </div>
+      <div class="blog-card-body">
+        <p data-i18n="blog5_teaser">¿Sabes dónde se celebran más ceremonias de cacao en el mundo? El ranking te sorprenderá — y España está subiendo con fuerza.</p>
+        <button class="blog-read-more" onclick="toggleBlog(this)">Leer más →</button>
+      </div>
+      <div class="blog-full">
+        <h4>🥇 1. Guatemala</h4>
+        <p>El país de origen del renacimiento moderno. San Marcos La Laguna, en el lago Atitlán, concentra la mayor densidad de facilitadores de cacao del mundo en relación a su población. Las ceremonias aquí son más tradicionales, conectadas a la cosmovisión maya y al cacao cultivado localmente (variedad Criollo).</p>
+        <h4>🥈 2. Países Bajos</h4>
+        <p>Ámsterdam tiene la escena de cacao ceremonial más activa de Europa en términos absolutos. La cultura neerlandesa de espiritualidad pragmática y bienestar personal ha hecho del cacao una práctica casi mainstream, con círculos diarios en la ciudad.</p>
+        <h4>🥉 3. Reino Unido</h4>
+        <p>Londres, Bristol y Brighton lideran la escena británica. Los eventos de cacao suelen combinarse con meditación, yoga y movimiento. La comunidad wellness femenina británica ha sido clave en su expansión.</p>
+        <h4>4. Australia</h4>
+        <p>Byron Bay es el epicentro australiano — una ciudad conocida por sus retiros de bienestar donde el cacao se integra con surf, yoga kundalini y danza extática. Melbourne y Sydney también tienen escenas activas.</p>
+        <h4>5. Estados Unidos</h4>
+        <p>California (especialmente Los Ángeles, San Francisco y Topanga) y Colorado (Boulder) lideran el movimiento americano. Las ceremonias aquí suelen ser más grandes y a menudo se combinan con sound healing y work de sombra (shadow work).</p>
+        <h4>🌟 España — la que más crece</h4>
+        <p>Barcelona y Madrid están viviendo una explosión de ceremonias de cacao, impulsada por la creciente comunidad wellness y las visitantes internacionales. <strong>Cacao and Sea</strong> está a la vanguardia de esta expansión en Barcelona, Castelldefels y Sitges.</p>
+      </div>
+    </div>
+
+    <!-- Artículo 6 -->
+    <div class="blog-card">
+      <div class="blog-card-header">
+        <span class="blog-emoji">🌳</span>
+        <span class="blog-tag">Cacao · Naturaleza</span>
+        <h3 data-i18n="blog6_title">Cómo se siembra y recoge el cacao para usarlo en ceremonias</h3>
+      </div>
+      <div class="blog-card-body">
+        <p data-i18n="blog6_teaser">Del árbol a la taza — el proceso artesanal del cacao ceremonial que respeta la planta, su espíritu y su origen.</p>
+        <button class="blog-read-more" onclick="toggleBlog(this)">Leer más →</button>
+      </div>
+      <div class="blog-full">
+        <h4>El árbol sagrado: Theobroma cacao</h4>
+        <p>El cacao crece solo en la franja tropical entre los 20° norte y sur del Ecuador — un cinturón que incluye América Central, Venezuela, Brasil, Costa de Marfil, Ghana e Indonesia. El árbol tarda entre 4 y 5 años en dar sus primeros frutos y puede producir durante décadas.</p>
+        <h4>Las variedades: no todo el cacao es igual</h4>
+        <ul>
+          <li><strong>Criollo:</strong> la variedad más antigua, con el perfil de sabor más fino. Se usa para cacao ceremonial de alta calidad. Venezuela y Guatemala producen algunos de los mejores del mundo.</li>
+          <li><strong>Forastero:</strong> más resistente y productivo, representa el 80% del cacao mundial. Se usa principalmente para chocolate industrial.</li>
+          <li><strong>Trinitario:</strong> híbrido de los anteriores, equilibra calidad y resistencia.</li>
+        </ul>
+        <h4>La cosecha: a mano, siempre</h4>
+        <p>Las mazorcas de cacao crecen directamente del tronco y las ramas gruesas del árbol (un fenómeno llamado caulifloria). Se cosechan dos veces al año — una cosecha principal y una secundaria — cortando cada mazorca a mano con un machete para no dañar el árbol.</p>
+        <h4>Fermentación y secado: el alma del cacao</h4>
+        <p>Tras abrir las mazorcas, las semillas cubiertas de pulpa blanca se fermentan durante 5 a 7 días en cajones de madera. Este proceso es crucial: sin fermentación, el cacao no desarrolla su aroma ni sus propiedades. Después se secan al sol durante 1 a 2 semanas.</p>
+        <h4>El cacao ceremonial: mínimo procesado</h4>
+        <p>A diferencia del cacao industrial (que es alcalinizado y mezclado con azúcar y leche), el cacao ceremonial se procesa mínimamente: las semillas fermentadas y secas se tuestan ligeramente, se descascarillan y se muelen en pasta pura — sin aditivos. Esto preserva todos sus nutrientes, su energía y lo que los facilitadores llaman el "espíritu del cacao".</p>
+        <p>El cacao de Venezuela y Guatemala es especialmente valorado en ceremonias por su perfil de sabor complejo, su alta concentración de teobromina y su conexión directa con las comunidades indígenas que lo han cultivado por milenios.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ CONTACTO ════════════════════════════════════════════════════ -->
+<section id="contacto">
+  <div class="content fade-in">
+    <p class="section-label" data-i18n="cta_label">Reserva tu ceremonia</p>
+    <h2 data-i18n="cta_title">Tu casa… o el mar…<br>pero que sea un momento especial.</h2>
+    <p class="cta-sub" data-i18n="cta_sub">"Un momento que se siente de verdad"</p>
+    <p class="locations">Barcelona · Castelldefels · Sitges</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/34688429126" class="btn btn-orange wapp-big" target="_blank" rel="noopener" data-i18n="cta_btn">Escribirme por WhatsApp</a>
+      <a href="https://instagram.com/cacaoandsea" class="btn-ig-featured" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span data-i18n="cta_ig">Síguenos en Instagram</span>
+      </a>
+    </div>
+    <div class="cta-secondary">
+      <a href="mailto:hola@cacaoandsea.com" class="btn-email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        hola@cacaoandsea.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">CACAO AND SEA</div>
+  <div class="footer-copy" data-i18n="footer_copy">© 2025 Cacao and Sea · Barcelona</div>
+  <div class="footer-links">
+    <a href="#historia">Historia</a>
+    <a href="#blog">Blog</a>
+    <a href="https://instagram.com/cacaoandsea" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @cacaoandsea
+    </a>
+    <a href="mailto:hola@cacaoandsea.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+      Email
+    </a>
+    <a href="https://wa.me/34688429126" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</footer>
+
+<!-- ══ SCRIPTS ══════════════════════════════════════════════════════ -->
+<script>
+/* ── TRANSLATIONS ─────────────────────────────────────────────────── */
+const translations = {
+  es: {
+    nav_whatsapp: "WhatsApp",
+    hero_eyebrow: "Barcelona · Castelldefels · Sitges",
+    hero_title: "Ceremonias de cacao\nprivadas e íntimas\npara mujeres",
+    hero_sub: "En tu casa o frente al mar — yo me encargo de todo",
+    hero_cta1: "Reservar ceremonia",
+    hero_cta2: "Ver formatos",
+    esencia_label: "Identidad de Marca",
+    esencia_title: "La Esencia de Cacao and Sea",
+    esencia_desc: "Cacao and Sea no es un producto — es una sensación. Ocurre cuando un grupo de mujeres para, respira, bebe cacao juntas, y se reconecta consigo mismas.",
+    pillar_cacao: "Tierra · Ritual · Profundidad\nPresencia · Apertura del corazón",
+    pillar_mar: "Libertad · Naturaleza · Luz mediterránea\nAtardeceres en Castelldefels",
+    pillar_fem_title: "ENERGÍA FEMENINA",
+    pillar_fem: "Suavidad · Calidez latina · Hermandad\nCelebración · Autenticidad",
+    formatos_label: "Ceremonias",
+    formatos_title: "Nuestros Formatos",
+    formatos_sub: "Tres formatos, una sola intención: crearte un momento que se siente de verdad.",
+    card1_price: "Desde 260€",
+    card1_title: "En Casa / Alojamiento",
+    card1_desc: "En tu piso, Airbnb o alojamiento. Más comodidad, privacidad e intimidad. Andreina transforma el espacio en un ritual cuidado.",
+    card1_b1: "Compartir entre amigas",
+    card1_b2: "Cumpleaños especiales",
+    card1_b3: "Despedidas tranquilas",
+    card1_b4: "Regalarse algo diferente",
+    card2_price: "Desde 320€",
+    card2_title: "Despedida de Soltera Consciente",
+    card2_desc: "No es la típica despedida. Un ritual para honrar a la novia, reír, sentir, compartir y crear un recuerdo que de verdad se queda.",
+    card2_b1: "Honrar a la novia",
+    card2_b2: "Crear memorias reales",
+    card2_b3: "Emoción y risas",
+    card2_b4: "Experiencia íntima",
+    card3_price: "Desde 360€",
+    card3_title: "En la Playa Castelldefels",
+    card3_desc: "El mar, el atardecer, la arena... y un ritual que se siente más libre, más vivo, más mágico. Perfecto para grupos con alma.",
+    card3_b1: "Conexión con la naturaleza",
+    card3_b2: "Atardeceres preciosos",
+    card3_b3: "Experiencia sensorial",
+    card3_b4: "Más libre y expansivo",
+    card_cta: "Escribirme por WhatsApp",
+    incluye_label: "Servicios",
+    incluye_title: "Qué Incluye Cada Ceremonia",
+    incluye_h4: "Siempre incluido en todas las ceremonias",
+    inc1: "Cacao ceremonial preparado",
+    inc2: "Guía del ritual paso a paso",
+    inc3: "Meditación suave y conexión",
+    inc4: "Música y ambiente cuidado",
+    inc5: "Materiales necesarios",
+    inc6: "Decoración con intención",
+    extras_h4: "Detallitos Extra",
+    extra1_name: "Amuleto Ritual",
+    extra1_price: "+12€ por persona",
+    extra1_desc: "Un recuerdito bonito del encuentro — algo pequeño y simbólico para llevar esa energía",
+    extra2_name: "Grabación + Edición de Video",
+    extra2_price: "+28€",
+    extra2_desc: "Un mini vídeo de la ceremonia para recordar el momento",
+    para_label: "Para Quién Es",
+    para_title: "¿Este momento es para ti?",
+    para_tagline: "Estas mujeres no quieren un 'servicio'. Quieren un momento.",
+    aud1_title: "Viajeras en Barcelona",
+    aud1_desc: "Turistas, nómadas digitales buscando algo auténtico y diferente en su visita",
+    aud2_title: "Grupos de amigas",
+    aud2_desc: "Quieren una experiencia significativa juntas: cumpleaños, reencuentros o simplemente porque sí",
+    aud3_title: "Despedidas de soltera",
+    aud3_desc: "Buscan la alternativa 'consciente' a la despedida típica. Honrar a la novia de verdad",
+    aud4_title: "Madres",
+    aud4_desc: "Necesitan una pausa del ritmo diario. Un espacio solo para ellas",
+    aud5_title: "Mujeres wellness",
+    aud5_desc: "Interesadas en rituales y conexión — pero NO el tipo 'gurú espiritual'. Mujeres reales",
+    aud6_title: "Mamás y embarazadas",
+    aud6_desc: "La ceremonia honra cada etapa de la mujer. Compatible con la lactancia. Si vienes con bebé, eres bienvenida — aunque un ratito solo para ti también es precioso.",
+    test_label: "Ellas lo vivieron",
+    test_title: "Lo Que Dicen",
+    test1_quote: "\"Fue un momento para nosotras. Sin móviles, sin prisa. Solo el cacao, la música y la sensación de que todo estaba bien. Lo repetiría mil veces.\"",
+    test1_cite: "— Marta y amigas · Barcelona",
+    test2_quote: "\"Andreina crea algo muy especial. La despedida de mi hermana fue íntima, emocionante y completamente diferente a lo que imaginábamos. Lloramos de lo bonito que fue.\"",
+    test2_cite: "— Sofía · Despedida de soltera · Sitges",
+    test3_quote: "\"La ceremonia en la playa al atardecer fue mágica. El mar, el cacao, nosotras cuatro... un momento que guardamos en el corazón. Gracias, Andreina.\"",
+    test3_cite: "— Laura y amigas · Castelldefels",
+    sobre_label: "Nuestra Historia",
+    sobre_title: "Hola, soy Andreina",
+    sobre_badge: "Andreina · Fundadora",
+    sobre_quote: "\"Soy venezolana y vivo cerca de Barcelona. Creo estos espacios desde algo muy simple: las ganas de que las mujeres tengamos momentos reales para parar, sentir y compartir.\"",
+    sobre_p1: "Siempre conectada con la naturaleza, lo simple y lo que se siente vivo. Descubrí el significado del cacao al ver de cerca su proceso en origen: el fruto abriéndose, las semillas secándose bajo el sol...",
+    sobre_p2: "Ahí entendí que el cacao no es solo una bebida — es naturaleza pura. Practica kitesurf. Es madre. Y sabe lo importante que es tener espacios para una misma.",
+    chip1: "🇻🇪 Venezuela",
+    chip2: "📍 Barcelona desde 2018",
+    chip3: "🏄 Kitesurf · Mar libre",
+    chip4: "👶 Madre",
+    chip5: "🍫 Ceremonia = ritual suave y consciente",
+    insp_label: "Momentos Reales",
+    insp_title: "Inspiración",
+    hist_label: "Nuestra Historia",
+    hist_title: "Cómo nació Cacao and Sea",
+    hist_intro: "El nombre nació en las playas de Castelldefels, donde el cacao y el mar comparten la misma energía: profundidad, presencia y conexión.",
+    hist_s1_year: "Venezuela",
+    hist_s1_title: "Raíces en tierra de cacao",
+    hist_s1_desc: "Andreina crece en Venezuela, rodeada de naturaleza tropical donde el cacao se cultiva y se consume de forma natural. La semilla, el fruto, el aroma — parte de su identidad desde niña.",
+    hist_s2_year: "2018 · Barcelona",
+    hist_s2_title: "El mar Mediterráneo",
+    hist_s2_desc: "Llega a Barcelona y descubre el mar Mediterráneo, el kitesurf y una comunidad de mujeres poderosas. El mar se convierte en su segundo hogar — libertad y presencia.",
+    hist_s3_year: "El encuentro",
+    hist_s3_title: "La transformación del cacao",
+    hist_s3_desc: "Al presenciar el proceso del cacao en origen — el fruto abriéndose, las semillas secándose bajo el sol — comprende que no es solo una bebida. Es naturaleza pura, ritual y presencia.",
+    hist_s4_year: "Hoy",
+    hist_s4_title: "Cacao and Sea",
+    hist_s4_desc: "Lo que empezó como rituales íntimos para amigas se convirtió en una propuesta de ceremonias privadas para mujeres. El cacao venezolano, el mar de Castelldefels y el corazón de Andreina — unidos en cada ceremonia.",
+    blog_label: "Conocimiento · Rituales · Cacao",
+    blog_title: "Blog Cacao and Sea",
+    blog_sub: "Todo lo que querías saber sobre el cacao ceremonial y sus rituales.",
+    blog1_title: "Cómo surgen las ceremonias del cacao",
+    blog1_teaser: "Las ceremonias de cacao tienen raíces de más de 3.000 años en las civilizaciones mesoamericanas. Pero, ¿cómo llegan hasta las playas de Barcelona?",
+    blog2_title: "Historia de las ceremonias del cacao",
+    blog2_teaser: "Del fruto sagrado maya al ritual moderno — un recorrido completo por la historia milenaria del cacao ceremonial.",
+    blog3_title: "Por qué las ceremonias del cacao son un estado meditativo",
+    blog3_teaser: "No hace falta saber meditar. El cacao ceremonial lleva el cuerpo y la mente a un estado de presencia profunda de forma natural — sin esfuerzo, sin técnica.",
+    blog4_title: "Qué es la danza extática en una ceremonia de cacao",
+    blog4_teaser: "La danza extática es una de las prácticas más liberadoras que puedes combinar con el cacao. Descubre qué es y por qué funciona tan bien juntas.",
+    blog5_title: "Los 5 países con más ceremonias de cacao",
+    blog5_teaser: "¿Sabes dónde se celebran más ceremonias de cacao en el mundo? El ranking te sorprenderá — y España está subiendo con fuerza.",
+    blog6_title: "Cómo se siembra y recoge el cacao para usarlo en ceremonias",
+    blog6_teaser: "Del árbol a la taza — el proceso artesanal del cacao ceremonial que respeta la planta, su espíritu y su origen.",
+    cta_label: "Reserva tu ceremonia",
+    cta_title: "Tu casa… o el mar…\npero que sea un momento especial.",
+    cta_sub: "\"Un momento que se siente de verdad\"",
+    cta_btn: "Escribirme por WhatsApp",
+    cta_ig: "Síguenos en Instagram",
+    footer_copy: "© 2025 Cacao and Sea · Barcelona",
+  },
+  en: {
+    nav_whatsapp: "WhatsApp",
+    hero_eyebrow: "Barcelona · Castelldefels · Sitges",
+    hero_title: "Private & intimate\ncacao ceremonies\nfor women",
+    hero_sub: "At your home or by the sea — I take care of everything",
+    hero_cta1: "Book a ceremony",
+    hero_cta2: "See formats",
+    esencia_label: "Brand Identity",
+    esencia_title: "The Essence of Cacao and Sea",
+    esencia_desc: "Cacao and Sea is not a product — it's a feeling. It happens when a group of women stops, breathes, drinks cacao together, and reconnects with themselves.",
+    pillar_cacao: "Earth · Ritual · Depth\nPresence · Heart opening",
+    pillar_mar: "Freedom · Nature · Mediterranean light\nSunsets in Castelldefels",
+    pillar_fem_title: "FEMININE ENERGY",
+    pillar_fem: "Softness · Latin warmth · Sisterhood\nCelebration · Authenticity",
+    formatos_label: "Ceremonies",
+    formatos_title: "Our Formats",
+    formatos_sub: "Three formats, one intention: to create a moment that truly feels real.",
+    card1_price: "From 260€",
+    card1_title: "At Home / Accommodation",
+    card1_desc: "At your flat, Airbnb or accommodation. More comfort, privacy and intimacy. Andreina transforms the space into a mindful ritual.",
+    card1_b1: "Sharing with friends",
+    card1_b2: "Special birthdays",
+    card1_b3: "Calm hen parties",
+    card1_b4: "Giving yourself something different",
+    card2_price: "From 320€",
+    card2_title: "Conscious Hen Party",
+    card2_desc: "Not the typical hen do. A ritual to honour the bride, laugh, feel, share and create a memory that truly stays.",
+    card2_b1: "Honouring the bride",
+    card2_b2: "Creating real memories",
+    card2_b3: "Emotion and laughter",
+    card2_b4: "Intimate experience",
+    card3_price: "From 360€",
+    card3_title: "On the Beach, Castelldefels",
+    card3_desc: "The sea, the sunset, the sand... and a ritual that feels freer, more alive, more magical. Perfect for soulful groups.",
+    card3_b1: "Connection with nature",
+    card3_b2: "Beautiful sunsets",
+    card3_b3: "Sensory experience",
+    card3_b4: "Free and expansive",
+    card_cta: "Message me on WhatsApp",
+    incluye_label: "Services",
+    incluye_title: "What's Included in Every Ceremony",
+    incluye_h4: "Always included in all ceremonies",
+    inc1: "Ceremonial cacao, prepared",
+    inc2: "Step-by-step ritual guide",
+    inc3: "Gentle meditation and connection",
+    inc4: "Music and curated atmosphere",
+    inc5: "All necessary materials",
+    inc6: "Intentional decoration",
+    extras_h4: "Little Extras",
+    extra1_name: "Ritual Amulet",
+    extra1_price: "+12€ per person",
+    extra1_desc: "A beautiful keepsake from the gathering — something small and symbolic to carry that energy with you",
+    extra2_name: "Video Recording + Editing",
+    extra2_price: "+28€",
+    extra2_desc: "A short video of the ceremony to remember the moment",
+    para_label: "Who It's For",
+    para_title: "Is this moment for you?",
+    para_tagline: "These women don't want a 'service'. They want a moment.",
+    aud1_title: "Travellers in Barcelona",
+    aud1_desc: "Tourists, digital nomads looking for something authentic and different during their visit",
+    aud2_title: "Friend groups",
+    aud2_desc: "They want a meaningful experience together: birthdays, reunions or simply because",
+    aud3_title: "Hen parties",
+    aud3_desc: "Looking for a 'conscious' alternative to the typical hen do. Honouring the bride for real",
+    aud4_title: "Mothers",
+    aud4_desc: "They need a pause from the daily rhythm. A space just for themselves",
+    aud5_title: "Wellness women",
+    aud5_desc: "Interested in rituals and connection — but NOT the 'spiritual guru' type. Real women",
+    aud6_title: "Mums & mums-to-be",
+    aud6_desc: "The ceremony honours every stage of womanhood. Compatible with breastfeeding. If you come with a baby, you're welcome — though a little time just for you is precious too.",
+    test_label: "They lived it",
+    test_title: "What They Say",
+    test1_quote: "\"It was a moment just for us. No phones, no rush. Just the cacao, the music and the feeling that everything was okay. I'd do it a thousand times over.\"",
+    test1_cite: "— Marta and friends · Barcelona",
+    test2_quote: "\"Andreina creates something very special. My sister's hen party was intimate, emotional and completely different to what we imagined. We cried at how beautiful it was.\"",
+    test2_cite: "— Sofía · Hen party · Sitges",
+    test3_quote: "\"The beach ceremony at sunset was magical. The sea, the cacao, the four of us... a moment we'll carry in our hearts. Thank you, Andreina.\"",
+    test3_cite: "— Laura and friends · Castelldefels",
+    sobre_label: "Our Story",
+    sobre_title: "Hi, I'm Andreina",
+    sobre_badge: "Andreina · Founder",
+    sobre_quote: "\"I'm Venezuelan and I live near Barcelona. I create these spaces from something very simple: the desire for women to have real moments to pause, feel and share.\"",
+    sobre_p1: "Always connected to nature, simplicity and what feels alive. I discovered the meaning of cacao by witnessing its origin process up close: the fruit opening, the seeds drying under the sun...",
+    sobre_p2: "That's when I understood that cacao is not just a drink — it's pure nature. I kiteboard. I'm a mother. And I know how important it is to have spaces for yourself.",
+    chip1: "🇻🇪 Venezuela",
+    chip2: "📍 Barcelona since 2018",
+    chip3: "🏄 Kiteboarding · Open sea",
+    chip4: "👶 Mother",
+    chip5: "🍫 Ceremony = soft, feminine, conscious ritual",
+    insp_label: "Real Moments",
+    insp_title: "Inspiration",
+    hist_label: "Our Story",
+    hist_title: "How Cacao and Sea was born",
+    hist_intro: "The name was born on the beaches of Castelldefels, where cacao and the sea share the same energy: depth, presence and connection.",
+    hist_s1_year: "Venezuela",
+    hist_s1_title: "Roots in cacao country",
+    hist_s1_desc: "Andreina grows up in Venezuela, surrounded by tropical nature where cacao is cultivated and consumed naturally. The seed, the fruit, the aroma — part of her identity since childhood.",
+    hist_s2_year: "2018 · Barcelona",
+    hist_s2_title: "The Mediterranean Sea",
+    hist_s2_desc: "She arrives in Barcelona and discovers the Mediterranean Sea, kitesurfing and a powerful community of women. The sea becomes her second home — freedom and presence.",
+    hist_s3_year: "The encounter",
+    hist_s3_title: "The cacao transformation",
+    hist_s3_desc: "Witnessing the cacao process at its origin — the fruit opening, the seeds drying under the sun — she understands it is not just a drink. It is pure nature, ritual and presence.",
+    hist_s4_year: "Today",
+    hist_s4_title: "Cacao and Sea",
+    hist_s4_desc: "What started as intimate rituals for friends became a private ceremony offering for women. Venezuelan cacao, the sea of Castelldefels and Andreina's heart — united in every ceremony.",
+    blog_label: "Knowledge · Rituals · Cacao",
+    blog_title: "Cacao and Sea Blog",
+    blog_sub: "Everything you wanted to know about ceremonial cacao and its rituals.",
+    blog1_title: "How cacao ceremonies came to be",
+    blog1_teaser: "Cacao ceremonies have roots stretching back more than 3,000 years to Mesoamerican civilisations. But how did they reach the beaches of Barcelona?",
+    blog2_title: "History of cacao ceremonies",
+    blog2_teaser: "From the sacred Maya fruit to the modern ritual — a complete journey through the millennia-long history of ceremonial cacao.",
+    blog3_title: "Why cacao ceremonies are a meditative state",
+    blog3_teaser: "You don't need to know how to meditate. Ceremonial cacao naturally brings body and mind into a state of deep presence — no effort, no technique required.",
+    blog4_title: "What is ecstatic dance in a cacao ceremony",
+    blog4_teaser: "Ecstatic dance is one of the most liberating practices you can combine with cacao. Discover what it is and why they work so beautifully together.",
+    blog5_title: "The 5 countries with the most cacao ceremonies",
+    blog5_teaser: "Do you know where the most cacao ceremonies in the world take place? The ranking may surprise you — and Spain is climbing fast.",
+    blog6_title: "How cacao is grown and harvested for use in ceremonies",
+    blog6_teaser: "From tree to cup — the artisanal process of ceremonial cacao that honours the plant, its spirit and its origins.",
+    cta_label: "Book your ceremony",
+    cta_title: "Your home… or the sea…\nbut let it be a special moment.",
+    cta_sub: "\"A moment that truly feels real\"",
+    cta_btn: "Message me on WhatsApp",
+    cta_ig: "Follow us on Instagram",
+    footer_copy: "© 2025 Cacao and Sea · Barcelona",
+  }
+};
+
+let currentLang = 'es';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) {
+      el.innerHTML = t[key].replace(/\n/g, '<br>');
+    }
+  });
+}
+
+/* ── NAVBAR SCROLL ─────────────────────────────────────────────────── */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ── TESTIMONIALS CAROUSEL ─────────────────────────────────────────── */
+let currentSlide = 0;
+const slides = document.querySelectorAll('.testimonial-slide');
+const dots = document.querySelectorAll('.dot');
+let autoSlide;
+
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+
+function nextSlide() {
+  goToSlide((currentSlide + 1) % slides.length);
+}
+
+autoSlide = setInterval(nextSlide, 5000);
+document.querySelector('.testimonial-carousel').addEventListener('mouseenter', () => clearInterval(autoSlide));
+document.querySelector('.testimonial-carousel').addEventListener('mouseleave', () => { autoSlide = setInterval(nextSlide, 5000); });
+
+/* ── FADE IN ON SCROLL ─────────────────────────────────────────────── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+/* ── BLOG TOGGLE ───────────────────────────────────────────────────── */
+function toggleBlog(btn) {
+  const card = btn.closest('.blog-card');
+  const full = card.querySelector('.blog-full');
+  full.classList.toggle('open');
+  btn.textContent = full.classList.contains('open') ? 'Cerrar ↑' : 'Leer más →';
+}
+
+/* ── HAMBURGER (mobile) ────────────────────────────────────────────── */
+function toggleMenu() {
+  // Simple: scroll to formatos on mobile
+  document.getElementById('formatos').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
